@@ -1,0 +1,102 @@
+/* --- Custom Properties --- */
+:root {
+    --gold: #D4AF37;
+    --dark: #050505;
+    --glass: rgba(255, 255, 255, 0.03);
+}
+
+/* --- Base Styles --- */
+body {
+    background-color: var(--dark);
+    color: white;
+    font-family: 'Manrope', sans-serif;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+h1, h2, .font-film {
+    font-family: 'Cinzel', serif;
+}
+
+/* --- Loader Styling --- */
+#loader {
+    position: fixed;
+    inset: 0;
+    background: #000;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.loader-text {
+    color: var(--gold);
+    letter-spacing: 5px;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse { 50% { opacity: 0.5; } }
+
+/* --- Gold Smoke Effect --- */
+.gold-smoke-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.smoke-blob {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(212, 175, 55, 0.25) 0%, rgba(0,0,0,0) 70%);
+    border-radius: 50%;
+    filter: blur(60px);
+    animation: floatSmoke 8s infinite alternate ease-in-out;
+}
+
+@keyframes floatSmoke {
+    0% { transform: translate(-50%, -50%) scale(1); opacity: 0.4; }
+    100% { transform: translate(-50%, -60%) scale(1.6); opacity: 0.7; }
+}
+
+/* --- Glass Cards --- */
+.glass-card {
+    background: var(--glass);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.5s cubic-bezier(0.2, 1, 0.3, 1);
+}
+
+.glass-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-8px);
+    box-shadow: 0 15px 50px -10px rgba(212, 175, 55, 0.2);
+}
+
+/* --- Navigation --- */
+nav {
+    backdrop-filter: blur(20px);
+    background: rgba(0, 0, 0, 0.85);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* --- Portfolio Grid --- */
+.play-icon-overlay {
+    background: var(--gold);
+    color: black;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+}
